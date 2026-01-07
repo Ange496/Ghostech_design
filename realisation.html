@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Réalisations - GHOSTECH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <style>
+        /* ==================== Variables CSS Globales ==================== */
+        :root {
+            --primary-color: #00FFFF;
+            --secondary-color: #FF6600;
+            --dark-bg: #000000;
+            --light-bg: #F2F2F2;
+            --text-color: #FFFFFF;
+            --dark-text-color: #333333;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+            --section-padding: 100px 0;
+            --container-max-width: 1200px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* ==================== Reset et Styles Généraux ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--dark-bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--text-color);
+            line-height: 1.2;
+            margin-bottom: 0.5em;
+        }
+
+        h1 { font-size: 3.5em; }
+        h2 { font-size: 2.8em; }
+        h3 { font-size: 2.2em; }
+
+        /* ==================== Utilities ==================== */
+        .container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: var(--section-padding);
+        }
+
+        .bg-dark {
+            background-color: var(--dark-bg);
+        }
+
+        .bg-light {
+            background-color: var(--light-bg);
+            color: var(--dark-text-color);
+        }
+
+        .bg-light h1, .bg-light h2, .bg-light h3 {
+            color: var(--dark-text-color);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-white {
+            color: var(--text-color);
+        }
+
+        .text-white-50 {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .mt-4 {
+            margin-top: 2em;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 1.5em;
+            font-size: 2.8em;
+            position: relative;
+            padding-bottom: 0.5em;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .section-title.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+        }
+
+        .lead-text {
+            font-size: 1.3em;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 2em auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+        }
+
+        .lead-text.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== Boutons ==================== */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .primary-btn {
+            background-color: var(--primary-color);
+            color: var(--dark-bg);
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .primary-btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .secondary-btn {
+            background-color: transparent;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            margin-left: 15px;
+        }
+
+        .secondary-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .large-btn {
+            padding: 16px 40px;
+            font-size: 1.1em;
+        }
+
+        .small-btn {
+            padding: 10px 18px;
+            font-size: 0.85em;
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background-color: rgba(0, 0, 0, 0.95);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 45px;
+            transition: var(--transition);
+        }
+
+        .logo h1 {
+            font-size: 1.8em;
+            margin: 0;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: var(--transition);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            padding-bottom: 5px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.8em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-toggle:hover {
+            color: var(--primary-color);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .page-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .page-hero-content h1 {
+            font-size: 4em;
+            margin-bottom: 0.5em;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-hero-content p {
+            font-size: 1.5em;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ==================== PROJECTS SECTION ==================== */
+        .projects-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3em;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .project-tab {
+            padding: 12px 25px;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-tab.active, .project-tab:hover {
+            background: var(--primary-color);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .project-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 255, 255, 0.2);
+            border-color: rgba(0, 255, 255, 0.3);
+        }
+
+        .project-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-color);
+            color: var(--dark-bg);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.6em;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .project-category {
+            background: rgba(0, 255, 255, 0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+        }
+
+        .project-date {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .project-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .project-features {
+            margin-bottom: 20px;
+        }
+
+        .project-features h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .project-features ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .project-features li {
+            margin-bottom: 8px;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== PROJECT DETAILS MODAL ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: modalFadeIn 0.5s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 1.2em;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background: var(--primary-color);
+            color: var(--dark-bg);
+        }
+
+        .modal-image {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-body h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 2.2em;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tech-tag {
+            background: rgba(0, 255, 255, 0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+
+        .modal-description {
+            margin-bottom: 25px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .modal-features {
+            margin-bottom: 30px;
+        }
+
+        .modal-features h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .modal-features ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .modal-features li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .modal-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .modal-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background-color: #0a0a0a;
+            padding: 60px 0 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        footer .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 40px;
+        }
+
+        footer h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        footer ul {
+            padding-left: 0;
+        }
+
+        footer ul li {
+            margin-bottom: 12px;
+        }
+
+        footer ul a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        footer ul a:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .social-links i {
+            font-size: 1.2em;
+            color: var(--text-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* ==================== Animations personnalisées ==================== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse {
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        /* ==================== Responsive Design ==================== */
+        @media (max-width: 992px) {
+            h1 { font-size: 3em; }
+            h2 { font-size: 2.5em; }
+            h3 { font-size: 2em; }
+            
+            .page-hero-content h1 {
+                font-size: 3.2em;
+            }
+            
+            .projects-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .page-hero {
+                height: 50vh;
+                margin-top: 70px;
+            }
+
+            .page-hero-content h1 {
+                font-size: 2.5em;
+            }
+
+            .page-hero-content p {
+                font-size: 1.2em;
+            }
+
+            .btn {
+                margin: 10px auto;
+                width: 80%;
+            }
+
+            .secondary-btn {
+                margin-left: 0;
+            }
+
+            .section-title {
+                font-size: 2.2em;
+            }
+
+            .lead-text {
+                font-size: 1.1em;
+            }
+
+            .project-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .project-tab {
+                width: 80%;
+                text-align: center;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 20px auto;
+            }
+
+            .modal-image {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 { font-size: 2.5em; }
+            h2 { font-size: 2em; }
+            h3 { font-size: 1.7em; }
+            
+            .page-hero-content h1 {
+                font-size: 2em;
+            }
+            
+            .project-actions, .modal-links {
+                flex-direction: column;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-ghost fa-2x" style="color: var(--primary-color);"></i>
+                    <h1>GHOSTECH</h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="projects.html" class="active">Réalisations</a></li>
+                    <li><a href="partners.html">Partenaires</a></li>
+                    <li><a href="events.html">Événements</a></li>
+                    <li><a href="gallery.html">Galerie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-toggle" aria-label="Ouvrir le menu mobile">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>Nos Réalisations</h1>
+                <p>Découvrez les projets innovants développés par notre communauté d'étudiants passionnés</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects-section section-padding bg-dark">
+        <div class="container">
+            <h2 class="section-title">PROJETS GHOSTECH</h2>
+            <p class="lead-text">Explorez nos réalisations qui combinent innovation technologique et impact social</p>
+            
+            <div class="project-tabs">
+                <button class="project-tab active" data-filter="all">Tous les projets</button>
+                <button class="project-tab" data-filter="completed">Réalisations</button>
+                <button class="project-tab" data-filter="upcoming">Projets à venir</button>
+                <button class="project-tab" data-filter="development">En développement</button>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- LifeSaver Project -->
+                <div class="project-card" data-category="completed">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1581093458791-8a6a5d81b0e1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="LifeSaver - Système d'Alerte d'Urgence">
+                        <span class="project-badge">Complété</span>
+                    </div>
+                    <div class="project-content">
+                        <h3>LifeSaver</h3>
+                        <div class="project-meta">
+                            <span class="project-category">#Mobile #IA #Sécurité</span>
+                            <span class="project-date"><i class="far fa-calendar"></i> 2023</span>
+                        </div>
+                        <p class="project-description">
+                            Système d'Alerte d'Urgence Intelligent conçu pour sauver des vies en cas d'urgence grâce à la géolocalisation, notifications instantanées et intelligence artificielle.
+                        </p>
+                        <div class="project-features">
+                            <h4>Fonctionnalités principales</h4>
+                            <ul>
+                                <li>Géolocalisation en temps réel</li>
+                                <li>Alertes aux secours et proches</li>
+                                <li>Analyse IA des situations d'urgence</li>
+                                <li>Interface intuitive multiplateforme</li>
+                            </ul>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn primary-btn small-btn view-project" data-project="lifesaver">Voir les détails</button>
+                            <a href="#" class="btn secondary-btn small-btn">Code Source</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cyron Project -->
+                <div class="project-card" data-category="development">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Cyron - Robotique et IA">
+                        <span class="project-badge">En développement</span>
+                    </div>
+                    <div class="project-content">
+                        <h3>Cyron</h3>
+                        <div class="project-meta">
+                            <span class="project-category">#Robotique #IA #Vision</span>
+                            <span class="project-date"><i class="far fa-calendar"></i> 2023-2024</span>
+                        </div>
+                        <p class="project-description">
+                            Projet de robotique avancée combinant automatisation, IA et interaction avec l'environnement pour former les étudiants aux technologies embarquées.
+                        </p>
+                        <div class="project-features">
+                            <h4>Objectifs du projet</h4>
+                            <ul>
+                                <li>Développement de capacités de vision artificielle</li>
+                                <li>Interaction autonome avec l'environnement</li>
+                                <li>Formation pratique en robotique</li>
+                                <li>Intégration d'IA pour la prise de décision</li>
+                            </ul>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn primary-btn small-btn view-project" data-project="cyron">Voir les détails</button>
+                            <a href="#" class="btn secondary-btn small-btn">Suivre l'avancement</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Développement de Compétences Étudiantes -->
+                <div class="project-card" data-category="completed">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Développement de Compétences Étudiantes">
+                        <span class="project-badge">En continu</span>
+                    </div>
+                    <div class="project-content">
+                        <h3>Développement de Compétences Étudiantes</h3>
+                        <div class="project-meta">
+                            <span class="project-category">#Formation #Mentorat #Projets</span>
+                            <span class="project-date"><i class="far fa-calendar"></i> Depuis 2022</span>
+                        </div>
+                        <p class="project-description">
+                            Programme dédié à l'amélioration des compétences en développement à travers des ateliers pratiques, projets collectifs et mentorat personnalisé.
+                        </p>
+                        <div class="project-features">
+                            <h4>Bénéfices pour les étudiants</h4>
+                            <ul>
+                                <li>Création de projets concrets en web, mobile, IA et IoT</li>
+                                <li>Travail en équipe sur des projets réels</li>
+                                <li>Développement de compétences techniques et professionnelles</li>
+                                <li>Réseautage avec des professionnels du secteur</li>
+                            </ul>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn primary-btn small-btn view-project" data-project="competences">Voir les détails</button>
+                            <a href="#" class="btn secondary-btn small-btn">Rejoindre le programme</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Projet IoT Connect -->
+                <div class="project-card" data-category="upcoming">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="IoT Connect - Ville Intelligente">
+                        <span class="project-badge">À venir</span>
+                    </div>
+                    <div class="project-content">
+                        <h3>IoT Connect</h3>
+                        <div class="project-meta">
+                            <span class="project-category">#IoT #VilleIntelligente #Données</span>
+                            <span class="project-date"><i class="far fa-calendar"></i> 2024</span>
+                        </div>
+                        <p class="project-description">
+                            Plateforme IoT pour la gestion intelligente des ressources urbaines, permettant la collecte et l'analyse de données en temps réel pour optimiser les services municipaux.
+                        </p>
+                        <div class="project-features">
+                            <h4>Domaines d'application</h4>
+                            <ul>
+                                <li>Gestion intelligente de l'énergie</li>
+                                <li>Optimisation de la circulation</li>
+                                <li>Surveillance environnementale</li>
+                                <li>Maintenance prédictive des infrastructures</li>
+                            </ul>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn primary-btn small-btn view-project" data-project="iot">Voir les détails</button>
+                            <a href="#" class="btn secondary-btn small-btn">Exprimer son intérêt</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LifeSaver Project Modal -->
+    <div id="lifesaver-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-image">
+                <img src="https://images.unsplash.com/photo-1581093458791-8a6a5d81b0e1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="LifeSaver - Système d'Alerte d'Urgence">
+            </div>
+            <div class="modal-body">
+                <h2>LifeSaver - Système d'Alerte d'Urgence Intelligent</h2>
+                <div class="modal-meta">
+                    <span class="project-category">#Mobile #IA #Sécurité</span>
+                    <span class="project-date"><i class="far fa-calendar"></i> 2023</span>
+                    <span class="project-badge">Complété</span>
+                </div>
+                
+                <div class="modal-tech">
+                    <span class="tech-tag">React Native</span>
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">MongoDB</span>
+                    <span class="tech-tag">Google Maps API</span>
+                    <span class="tech-tag">TensorFlow</span>
+                </div>
+                
+                <p class="modal-description">
+                    LifeSaver est le premier grand projet de Ghost Protocol. Il s'agit d'une application web et mobile conçue pour sauver des vies en cas d'urgence. Grâce à la géolocalisation, aux notifications instantanées et à l'intelligence artificielle, LifeSaver permet d'alerter rapidement les secours et les proches, facilitant ainsi des interventions rapides et efficaces.
+                </p>
+                
+                <div class="modal-features">
+                    <h3>Fonctionnalités principales</h3>
+                    <ul>
+                        <li>Détection automatique des situations d'urgence via des capteurs et l'IA</li>
+                        <li>Géolocalisation précise en temps réel pour localiser la personne en détresse</li>
+                        <li>Alertes instantanées aux services d'urgence et aux contacts désignés</li>
+                        <li>Interface intuitive accessible même en situation de stress</li>
+                        <li>Historique des alertes et suivi des interventions</li>
+                        <li>Mode discret pour les situations sensibles</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-features">
+                    <h3>Impact et résultats</h3>
+                    <ul>
+                        <li>Réduction du temps d'intervention des secours de 40% en moyenne</li>
+                        <li>Plus de 500 utilisateurs actifs dans la phase de test</li>
+                        <li>Reconnaissance par le ministère de la Santé pour l'innovation sociale</li>
+                        <li>Partenariat avec trois services d'urgence régionaux</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-links">
+                    <a href="#" class="btn primary-btn">Voir la démo</a>
+                    <a href="#" class="btn secondary-btn">Code Source GitHub</a>
+                    <a href="#" class="btn secondary-btn">Documentation technique</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cyron Project Modal -->
+    <div id="cyron-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-image">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Cyron - Robotique et IA">
+            </div>
+            <div class="modal-body">
+                <h2>Cyron - Robotique et Intelligence Artificielle</h2>
+                <div class="modal-meta">
+                    <span class="project-category">#Robotique #IA #Vision</span>
+                    <span class="project-date"><i class="far fa-calendar"></i> 2023-2024</span>
+                    <span class="project-badge">En développement</span>
+                </div>
+                
+                <div class="modal-tech">
+                    <span class="tech-tag">ROS (Robot Operating System)</span>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">OpenCV</span>
+                    <span class="tech-tag">TensorFlow</span>
+                    <span class="tech-tag">Arduino/Raspberry Pi</span>
+                </div>
+                
+                <p class="modal-description">
+                    Cyron est notre projet de robotique avancée, visant à combiner automatisation, IA et interaction avec l'environnement. L'objectif est de former les étudiants à la robotique, à la vision artificielle et aux technologies embarquées, tout en stimulant leur créativité et leur maîtrise technique.
+                </p>
+                
+                <div class="modal-features">
+                    <h3>Objectifs du projet</h3>
+                    <ul>
+                        <li>Développer un robot mobile autonome capable de navigation intelligente</li>
+                        <li>Implémenter un système de vision par ordinateur pour la reconnaissance d'objets</li>
+                        <li>Créer une interface de contrôle intuitive et des APIs pour l'interaction</li>
+                        <li>Documenter le processus de développement pour servir de ressource éducative</li>
+                        <li>Organiser des ateliers et compétitions autour de la robotique</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-features">
+                    <h3>Avancement actuel</h3>
+                    <ul>
+                        <li>Conception mécanique et électronique du robot terminée</li>
+                        <li>Développement des algorithmes de navigation de base</li>
+                        <li>Implémentation initiale du système de vision</li>
+                        <li>Premiers tests d'autonomie et d'interaction réussis</li>
+                        <li>Recrutement de 15 étudiants participants au projet</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-links">
+                    <a href="#" class="btn primary-btn">Voir l'avancement</a>
+                    <a href="#" class="btn secondary-btn">Rejoindre le projet</a>
+                    <a href="#" class="btn secondary-btn">Documentation technique</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Développement de Compétences Modal -->
+    <div id="competences-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-image">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Développement de Compétences Étudiantes">
+            </div>
+            <div class="modal-body">
+                <h2>Développement de Compétences Étudiantes</h2>
+                <div class="modal-meta">
+                    <span class="project-category">#Formation #Mentorat #Projets</span>
+                    <span class="project-date"><i class="far fa-calendar"></i> Depuis 2022</span>
+                    <span class="project-badge">En continu</span>
+                </div>
+                
+                <p class="modal-description">
+                    Ce projet est dédié à chaque étudiant souhaitant améliorer ses compétences en développement. Il offre des ateliers pratiques, projets collectifs et mentorat, permettant aux participants de créer des projets concrets, travailler en équipe sur des projets réels, et développer des compétences techniques et professionnelles valorisables.
+                </p>
+                
+                <div class="modal-features">
+                    <h3>Programmes offerts</h3>
+                    <ul>
+                        <li>Ateliers techniques hebdomadaires (web, mobile, IA, IoT)</li>
+                        <li>Projets collaboratifs supervisés par des mentors expérimentés</li>
+                        <li>Programme de mentorat personnalisé selon les intérêts de l'étudiant</li>
+                        <li>Préparation aux entretiens techniques et création de portfolio</li>
+                        <li>Participation à des hackathons et compétitions</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-features">
+                    <h3>Résultats et impact</h3>
+                    <ul>
+                        <li>Plus de 200 étudiants formés depuis le lancement du programme</li>
+                        <li>15 projets concrets développés et déployés</li>
+                        <li>80% des participants ont obtenu un stage ou un emploi dans le domaine</li>
+                        <li>Partenariats établis avec 10 entreprises technologiques locales</li>
+                        <li>Communauté active de plus de 300 membres</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-links">
+                    <a href="#" class="btn primary-btn">Rejoindre le programme</a>
+                    <a href="#" class="btn secondary-btn">Voir le calendrier des ateliers</a>
+                    <a href="#" class="btn secondary-btn">Devenir mentor</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- IoT Connect Modal -->
+    <div id="iot-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-image">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="IoT Connect - Ville Intelligente">
+            </div>
+            <div class="modal-body">
+                <h2>IoT Connect - Plateforme pour Ville Intelligente</h2>
+                <div class="modal-meta">
+                    <span class="project-category">#IoT #VilleIntelligente #Données</span>
+                    <span class="project-date"><i class="far fa-calendar"></i> 2024</span>
+                    <span class="project-badge">À venir</span>
+                </div>
+                
+                <div class="modal-tech">
+                    <span class="tech-tag">IoT</span>
+                    <span class="tech-tag">Cloud Computing</span>
+                    <span class="tech-tag">Data Analytics</span>
+                    <span class="tech-tag">Machine Learning</span>
+                    <span class="tech-tag">Dashboarding</span>
+                </div>
+                
+                <p class="modal-description">
+                    IoT Connect est une plateforme innovante pour la gestion intelligente des ressources urbaines. Elle permet la collecte, l'analyse et la visualisation de données en temps réel provenant de capteurs répartis dans la ville, afin d'optimiser les services municipaux et améliorer la qualité de vie des citoyens.
+                </p>
+                
+                <div class="modal-features">
+                    <h3>Domaines d'application</h3>
+                    <ul>
+                        <li>Gestion intelligente de l'énergie et optimisation de la consommation</li>
+                        <li>Surveillance de la qualité de l'air et de l'environnement</li>
+                        <li>Optimisation de la circulation et gestion du trafic en temps réel</li>
+                        <li>Maintenance prédictive des infrastructures urbaines</li>
+                        <li>Gestion des déchets et optimisation des collectes</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-features">
+                    <h3>Plan de développement</h3>
+                    <ul>
+                        <li>Phase 1: Conception de l'architecture et prototypage (Q1 2024)</li>
+                        <li>Phase 2: Développement des capteurs et de la plateforme cloud (Q2 2024)</li>
+                        <li>Phase 3: Tests pilotes dans un quartier démonstrateur (Q3 2024)</li>
+                        <li>Phase 4: Déploiement à plus grande échelle et optimisation (Q4 2024)</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-links">
+                    <a href="#" class="btn primary-btn">Exprimer son intérêt</a>
+                    <a href="#" class="btn secondary-btn">Document de conception</a>
+                    <a href="#" class="btn secondary-btn">Devenir partenaire</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col about-col">
+                    <h3>GHOSTECH</h3>
+                    <p>L'association étudiante pour les passionnés de technologie, d'innovation et de développement.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col nav-col">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="about.html">À propos</a></li>
+                        <li><a href="projects.html">Réalisations</a></li>
+                        <li><a href="partners.html">Partenaires</a></li>
+                        <li><a href="events.html">Événements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col contact-col">
+                    <h3>Contact</h3>
+                    <p>Email : <a href="mailto:contact@ghostech.com">contact@ghostech.com</a></p>
+                    <p>Adresse : [Adresse de l'école/lieu d'activité]</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GHOSTECH. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ==================== Menu Mobile Toggle ====================
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const navMenu = document.querySelector('nav');
+
+            if (mobileMenuToggle && navMenu) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    mobileMenuToggle.innerHTML = navMenu.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+
+                // Fermer le menu si un lien est cliqué
+                navMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navMenu.classList.remove('active');
+                        mobileMenuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    });
+                });
+            }
+
+            // ==================== Active Nav Link Highlight ====================
+            const currentPath = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('nav ul li a');
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                } else if (currentPath === '' && link.getAttribute('href') === 'index.html') {
+                    link.classList.add('active');
+                }
+            });
+
+            // ==================== Header Scroll Effect ====================
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // ==================== Animations au défilement ====================
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, observerOptions);
+
+            // Observer les éléments à animer
+            document.querySelectorAll('.section-title, .lead-text, .project-card').forEach(el => {
+                observer.observe(el);
+            });
+
+            // ==================== Project Filtering ====================
+            const projectTabs = document.querySelectorAll('.project-tab');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            projectTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs
+                    projectTabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    
+                    const filter = tab.getAttribute('data-filter');
+                    
+                    projectCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                            // Trigger reflow for animation
+                            card.style.animation = 'none';
+                            setTimeout(() => {
+                                card.style.animation = '';
+                            }, 10);
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // ==================== Project Modal Functionality ====================
+            const viewProjectButtons = document.querySelectorAll('.view-project');
+            const modals = document.querySelectorAll('.modal');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+
+            // Open modal when view project button is clicked
+            viewProjectButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const projectId = button.getAttribute('data-project');
+                    const modal = document.getElementById(`${projectId}-modal`);
+                    if (modal) {
+                        modal.style.display = 'block';
+                        document.body.style.overflow = 'hidden'; // Prevent scrolling
+                    }
+                });
+            });
+
+            // Close modal when close button is clicked
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const modal = button.closest('.modal');
+                    modal.style.display = 'none';
+                    document.body.style.overflow = ''; // Re-enable scrolling
+                });
+            });
+
+            // Close modal when clicking outside the content
+            modals.forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = ''; // Re-enable scrolling
+                    }
+                });
+            });
+
+            // Close modal with Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    modals.forEach(modal => {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = ''; // Re-enable scrolling
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

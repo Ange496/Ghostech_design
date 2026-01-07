@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Partenaires - GHOSTECH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <style>
+        /* ==================== Variables CSS Globales ==================== */
+        :root {
+            --primary-color: #00FFFF;
+            --secondary-color: #FF6600;
+            --dark-bg: #000000;
+            --light-bg: #F2F2F2;
+            --text-color: #FFFFFF;
+            --dark-text-color: #333333;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+            --section-padding: 100px 0;
+            --container-max-width: 1200px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* ==================== Reset et Styles Généraux ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--dark-bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--text-color);
+            line-height: 1.2;
+            margin-bottom: 0.5em;
+        }
+
+        h1 { font-size: 3.5em; }
+        h2 { font-size: 2.8em; }
+        h3 { font-size: 2.2em; }
+
+        /* ==================== Utilities ==================== */
+        .container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: var(--section-padding);
+        }
+
+        .bg-dark {
+            background-color: var(--dark-bg);
+        }
+
+        .bg-light {
+            background-color: var(--light-bg);
+            color: var(--dark-text-color);
+        }
+
+        .bg-light h1, .bg-light h2, .bg-light h3 {
+            color: var(--dark-text-color);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-white {
+            color: var(--text-color);
+        }
+
+        .text-white-50 {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .mt-4 {
+            margin-top: 2em;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 1.5em;
+            font-size: 2.8em;
+            position: relative;
+            padding-bottom: 0.5em;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .section-title.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+        }
+
+        .lead-text {
+            font-size: 1.3em;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 2em auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+        }
+
+        .lead-text.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== Boutons ==================== */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .primary-btn {
+            background-color: var(--primary-color);
+            color: var(--dark-bg);
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .primary-btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .secondary-btn {
+            background-color: transparent;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            margin-left: 15px;
+        }
+
+        .secondary-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .large-btn {
+            padding: 16px 40px;
+            font-size: 1.1em;
+        }
+
+        .small-btn {
+            padding: 10px 18px;
+            font-size: 0.85em;
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background-color: rgba(0, 0, 0, 0.95);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 45px;
+            transition: var(--transition);
+        }
+
+        .logo h1 {
+            font-size: 1.8em;
+            margin: 0;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: var(--transition);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            padding-bottom: 5px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.8em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-toggle:hover {
+            color: var(--primary-color);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .page-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .page-hero-content h1 {
+            font-size: 4em;
+            margin-bottom: 0.5em;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-hero-content p {
+            font-size: 1.5em;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ==================== PARTNERS INTRO ==================== */
+        .partners-intro {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partners-intro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 102, 0, 0.05) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .partners-intro .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ==================== PARTNERS GRID ==================== */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 3em;
+        }
+
+        .partner-card {
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .partner-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .partner-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 255, 255, 0.2);
+            border-color: rgba(0, 255, 255, 0.3);
+        }
+
+        .partner-header {
+            padding: 30px 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .partner-logo {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .partner-logo img {
+            max-height: 100%;
+            max-width: 100%;
+            filter: brightness(0) invert(1);
+            transition: var(--transition);
+        }
+
+        .partner-card:hover .partner-logo img {
+            filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+        }
+
+        .partner-name {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .partner-tagline {
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        .partner-body {
+            padding: 25px;
+        }
+
+        .partner-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .partner-benefits {
+            margin-bottom: 25px;
+        }
+
+        .partner-benefits h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .partner-benefits h4 i {
+            font-size: 1.1em;
+        }
+
+        .partner-benefits ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .partner-benefits li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .partner-benefits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .partner-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== PARTNERSHIP BENEFITS ==================== */
+        .partnership-benefits {
+            background: linear-gradient(135deg, rgba(0,0,0,0.9), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partnership-benefits::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 20%, rgba(255, 102, 0, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .partnership-benefits .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 3em;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .benefit-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(0, 255, 255, 0.3);
+        }
+
+        .benefit-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .benefit-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .benefit-card p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* ==================== BECOME PARTNER ==================== */
+        .become-partner {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partner-cta {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 60px 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partner-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .partner-cta h2 {
+            color: var(--dark-bg);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .partner-cta p {
+            color: rgba(0, 0, 0, 0.8);
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+            font-size: 1.2em;
+        }
+
+        .partner-cta .btn {
+            background: var(--dark-bg);
+            color: var(--primary-color);
+            border-color: var(--dark-bg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .partner-cta .btn:hover {
+            background: transparent;
+            color: var(--dark-bg);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background-color: #0a0a0a;
+            padding: 60px 0 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        footer .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 40px;
+        }
+
+        footer h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        footer ul {
+            padding-left: 0;
+        }
+
+        footer ul li {
+            margin-bottom: 12px;
+        }
+
+        footer ul a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        footer ul a:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .social-links i {
+            font-size: 1.2em;
+            color: var(--text-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* ==================== Animations personnalisées ==================== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse {
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        /* ==================== Responsive Design ==================== */
+        @media (max-width: 992px) {
+            h1 { font-size: 3em; }
+            h2 { font-size: 2.5em; }
+            h3 { font-size: 2em; }
+            
+            .page-hero-content h1 {
+                font-size: 3.2em;
+            }
+            
+            .partners-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .page-hero {
+                height: 50vh;
+                margin-top: 70px;
+            }
+
+            .page-hero-content h1 {
+                font-size: 2.5em;
+            }
+
+            .page-hero-content p {
+                font-size: 1.2em;
+            }
+
+            .btn {
+                margin: 10px auto;
+                width: 80%;
+            }
+
+            .secondary-btn {
+                margin-left: 0;
+            }
+
+            .section-title {
+                font-size: 2.2em;
+            }
+
+            .lead-text {
+                font-size: 1.1em;
+            }
+
+            .partners-grid, .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .partner-actions {
+                flex-direction: column;
+            }
+
+            .partner-cta {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 { font-size: 2.5em; }
+            h2 { font-size: 2em; }
+            h3 { font-size: 1.7em; }
+            
+            .page-hero-content h1 {
+                font-size: 2em;
+            }
+            
+            .partner-header {
+                padding: 20px 20px 15px;
+            }
+            
+            .partner-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-ghost fa-2x" style="color: var(--primary-color);"></i>
+                    <h1>GHOSTECH</h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="projects.html">Réalisations</a></li>
+                    <li><a href="partners.html" class="active">Partenaires</a></li>
+                    <li><a href="events.html">Événements</a></li>
+                    <li><a href="gallery.html">Galerie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-toggle" aria-label="Ouvrir le menu mobile">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>Nos Partenaires</h1>
+                <p>Des alliances stratégiques pour renforcer l'innovation et offrir des opportunités uniques à nos membres</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="partners-intro" class="partners-intro section-padding bg-dark">
+        <div class="container">
+            <h2 class="section-title">Partenariats Stratégiques</h2>
+            <p class="lead-text">
+                Ghost Protocol s'appuie sur des partenariats stratégiques solides pour renforcer ses projets et offrir aux étudiants des opportunités uniques de développement et d'innovation.
+            </p>
+            
+            <div class="partners-grid">
+                <!-- AIESEC Partner -->
+                <div class="partner-card">
+                    <div class="partner-header">
+                        <div class="partner-logo">
+                            <i class="fas fa-globe-americas fa-3x"></i>
+                        </div>
+                        <h3 class="partner-name">AIESEC</h3>
+                        <p class="partner-tagline">Le plus grand réseau mondial de jeunes leaders</p>
+                    </div>
+                    <div class="partner-body">
+                        <p class="partner-description">
+                            AIESEC est la plus grande organisation étudiante au monde, offrant des opportunités de leadership et d'échanges internationaux à plus de 100,000 jeunes chaque année.
+                        </p>
+                        <div class="partner-benefits">
+                            <h4><i class="fas fa-handshake"></i> Avantages du partenariat</h4>
+                            <ul>
+                                <li>Accompagnement pour l'organisation d'événements étudiants</li>
+                                <li>Accès aux programmes de leadership et stages internationaux</li>
+                                <li>Formations en soft skills et développement personnel</li>
+                                <li>Connexion à un réseau global de jeunes innovateurs</li>
+                                <li>Collaboration sur des projets à dimension internationale</li>
+                            </ul>
+                        </div>
+                        <div class="partner-actions">
+                            <a href="#" class="btn primary-btn small-btn">En savoir plus</a>
+                            <a href="#" class="btn secondary-btn small-btn">Voir les projets conjoints</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ERANOVE ACADEMY Partner -->
+                <div class="partner-card">
+                    <div class="partner-header">
+                        <div class="partner-logo">
+                            <i class="fas fa-bolt fa-3x"></i>
+                        </div>
+                        <h3 class="partner-name">ERANOVE ACADEMY</h3>
+                        <p class="partner-tagline">Formation et innovation dans le secteur de l'énergie</p>
+                    </div>
+                    <div class="partner-body">
+                        <p class="partner-description">
+                            ERANOVE ACADEMY est un acteur majeur dans la formation et l'innovation dans le secteur de l'énergie, développant les compétences pour la transition énergétique.
+                        </p>
+                        <div class="partner-benefits">
+                            <h4><i class="fas fa-handshake"></i> Avantages du partenariat</h4>
+                            <ul>
+                                <li>Création de projets liés à la gestion intelligente de l'énergie</li>
+                                <li>Organisation du Hackathon SmartWatt IUA 2025</li>
+                                <li>Expertise technique et mentorat pour les projets étudiants</li>
+                                <li>Exposition aux enjeux réels de l'industrie énergétique</li>
+                                <li>Accès à des ressources et équipements spécialisés</li>
+                            </ul>
+                        </div>
+                        <div class="partner-actions">
+                            <a href="#" class="btn primary-btn small-btn">En savoir plus</a>
+                            <a href="#" class="btn secondary-btn small-btn">Voir les projets conjoints</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- HELECTRO Partner -->
+                <div class="partner-card">
+                    <div class="partner-header">
+                        <div class="partner-logo">
+                            <i class="fas fa-microchip fa-3x"></i>
+                        </div>
+                        <h3 class="partner-name">HELECTRO</h3>
+                        <p class="partner-tagline">Solutions électriques et technologiques innovantes</p>
+                    </div>
+                    <div class="partner-body">
+                        <p class="partner-description">
+                            HELECTRO est une entreprise spécialisée dans les solutions électriques et technologiques innovantes, offrant une expertise de pointe en automatisation et contrôle.
+                        </p>
+                        <div class="partner-benefits">
+                            <h4><i class="fas fa-handshake"></i> Avantages du partenariat</h4>
+                            <ul>
+                                <li>Intégration de solutions technologiques avancées dans nos projets</li>
+                                <li>Travail sur des projets pratiques avec du matériel professionnel</li>
+                                <li>Soutien logistique et technique lors des événements</li>
+                                <li>Accès à des équipements et technologies de pointe</li>
+                                <li>Mentorat par des experts de l'industrie</li>
+                            </ul>
+                        </div>
+                        <div class="partner-actions">
+                            <a href="#" class="btn primary-btn small-btn">En savoir plus</a>
+                            <a href="#" class="btn secondary-btn small-btn">Voir les projets conjoints</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="partnership-benefits" class="partnership-benefits section-padding">
+        <div class="container">
+            <h2 class="section-title">Avantages des Partenariats</h2>
+            <p class="lead-text">
+                Nos partenariats stratégiques créent un écosystème fertile pour l'innovation, offrant des avantages tangibles à nos membres et à la communauté
+            </p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Accélération des Projets</h3>
+                    <p>Accès à des ressources, expertises et technologies qui accélèrent le développement et la réalisation de nos projets innovants.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Formation et Mentorat</h3>
+                    <p>Opportunités de formation, mentorat et développement de compétences grâce à l'expertise de nos partenaires industriels.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Réseau Professionnel</h3>
+                    <p>Élargissement du réseau professionnel et opportunités de collaboration avec des experts et organisations de premier plan.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Opportunités de Carrière</h3>
+                    <p>Accès privilégié à des stages, emplois et programmes de développement professionnel chez nos partenaires.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Innovation Collaborative</h3>
+                    <p>Collaboration sur des projets innovants qui répondent à des défis réels de l'industrie et de la société.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Impact International</h3>
+                    <p>Participation à des projets et initiatives à dimension internationale grâce à nos partenaires globaux.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="become-partner" class="become-partner section-padding bg-dark">
+        <div class="container">
+            <div class="partner-cta">
+                <h2>Devenez Partenaire de GHOSTECH</h2>
+                <p>
+                    Rejoignez notre réseau de partenaires stratégiques et participez à la formation de la prochaine génération d'innovateurs technologiques. 
+                    Ensemble, nous pouvons créer un impact durable et façonner l'avenir de la technologie.
+                </p>
+                <a href="contact.html" class="btn large-btn">Devenir Partenaire</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col about-col">
+                    <h3>GHOSTECH</h3>
+                    <p>L'association étudiante pour les passionnés de technologie, d'innovation et de développement.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col nav-col">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="about.html">À propos</a></li>
+                        <li><a href="projects.html">Réalisations</a></li>
+                        <li><a href="partners.html">Partenaires</a></li>
+                        <li><a href="events.html">Événements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col contact-col">
+                    <h3>Contact</h3>
+                    <p>Email : <a href="mailto:contact@ghostech.com">contact@ghostech.com</a></p>
+                    <p>Adresse : [Adresse de l'école/lieu d'activité]</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GHOSTECH. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ==================== Menu Mobile Toggle ====================
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const navMenu = document.querySelector('nav');
+
+            if (mobileMenuToggle && navMenu) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    mobileMenuToggle.innerHTML = navMenu.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+
+                // Fermer le menu si un lien est cliqué
+                navMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navMenu.classList.remove('active');
+                        mobileMenuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    });
+                });
+            }
+
+            // ==================== Active Nav Link Highlight ====================
+            const currentPath = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('nav ul li a');
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                } else if (currentPath === '' && link.getAttribute('href') === 'index.html') {
+                    link.classList.add('active');
+                }
+            });
+
+            // ==================== Header Scroll Effect ====================
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // ==================== Animations au défilement ====================
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, observerOptions);
+
+            // Observer les éléments à animer
+            document.querySelectorAll('.section-title, .lead-text, .partner-card, .benefit-card').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
